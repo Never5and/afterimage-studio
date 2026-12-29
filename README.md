@@ -1,6 +1,10 @@
 # 回光照相馆 · AFTERIMAGE
 
-**[进入照相馆，在线试玩 ↗](https://never5and.github.io/afterimage-studio/)**　｜　第二次曝光 · v1.1
+**[进入照相馆，在线试玩 ↗](https://never5and.github.io/afterimage-studio/)**　｜　第二次曝光 · v1.2
+
+**[直接试演相廊和前厅的扑击 ↗](https://never5and.github.io/afterimage-studio/?rush=1)**
+
+看到她伸手时，把准星对向她，按空格或点闪电。手电照着她能拖慢脚步，闪光才会把她逼退。想多一点反应时间，可以在「放映设置」打开「引导模式」。试演可以反复重来，不会改变正式章节的存档。
 
 > 关店七年后，照相馆打来电话，叫我取相。
 

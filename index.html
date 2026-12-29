@@ -46,6 +46,7 @@ svg{height:1em;width:1em;fill:none;stroke:currentColor;display:inline-block;vert
 .submark i{height:1px;background:linear-gradient(90deg,transparent,#c8a37a75);flex:1}
 .submark i:last-child{transform:scaleX(-1)}
 .submark span{letter-spacing:.66em;text-indent:.66em}
+.submark span.practice{font-family:var(--song);font-size:1.24em;letter-spacing:.18em;text-indent:.18em}
 nav{display:flex;flex-direction:column;align-items:stretch;justify-content:center;width:77%;margin:calc(6.2 * var(--u)) 0 0;max-height:50%;flex:1}
 nav button{position:relative;text-align:center;font:calc(3.13 * var(--u)) var(--song);letter-spacing:.29em;text-indent:.29em;font-weight:500;display:block;min-height:var(--button);padding:0 1em;color:#c7bba6;flex:1;max-height:calc(8.45 * var(--u));text-shadow:.07em .07em .36em #000}
 nav button.on,nav button:hover{color:#fff3d9}
@@ -1203,8 +1204,9 @@ async function createRenderer(canvas,pack,game,graph,report,mobile,actors){
     const intensity=torchLevel===0?.51:torchLevel===1?1:1.18+.67*dist*dist*(3-2*dist);
     let torch=mirroring?0:s[29]*(s[94]*1.47*intensity)+Math.min(s[30]*4,1)*(s[92]?188:789);
     let angles=[s[3]-.66,s[4]-2.4,s[5]];
-    const shape=s[30]>0?1:cone;
-    let lamp=frustum(sub(add(central.eye,mul(central.right,8)),mul(central.up,9)),angles,[67,89,101][shape],1,.5,4,1750);
+    const held=s[14]===7;
+    const shape=held?2:s[30]>0?1:cone;
+    let lamp=frustum(sub(add(central.eye,mul(central.right,held?4.5:8)),mul(central.up,held?5:9)),angles,[67,89,101][shape],1,.5,4,1750);
     if(torch>.05){if(!second)torchPass(lamp);}else torch=0;
     startTarget(mirroring?pond:main);
     if(split&&!mirroring){
@@ -1447,10 +1449,15 @@ const prefsLabels=[
  ['guide','引导模式'],['soft','减弱闪光'],['motion','减少晃动'],['quiet','夜间音量'],
  ['torch','手电亮度',['柔和','明亮','强光']],['cone','光束范围',['聚光','标准','广角']]
 ];
+// The shareable practice link never reads or writes story progress.
+const rehearsal=new URLSearchParams(location.search).get('rush')==='1';
+let exercise=7;
 function readPref(key,otherwise){
+ if(rehearsal&&key!=='options')return otherwise;
  try{return JSON.parse(localStorage.getItem('afterimage.26.'+key))??otherwise;}catch{return otherwise;}
 }
 function savePref(key,value){
+ if(rehearsal)return true;
  try{localStorage.setItem('afterimage.26.'+key,JSON.stringify(value));return true;}catch{return false;}
 }
 const options=Object.assign({},defaultOptions,readPref('options',{}));
@@ -1532,6 +1539,11 @@ function menuContent(layer){
     let data=responsive.touch?[['左侧摇杆','行走'],['右侧拖动','环顾'],['摇杆推到底','快走'],['长按放大镜','细看'],['手掌','交互'],['闪电','闪光'],['灯筒','手电'],['提示','当前目标'],['线索','重读纸条'],['暂停','存档与设置']]:
       [['W A S D','行走'],['鼠标 / 方向键','环顾'],['Shift','快走'],['鼠标右键','细看'],['E / 左键','交互'],['空格','闪光'],['F','手电'],['H','提示'],['B','重读纸条'],['Esc / P','暂停']];
     block='<div class="how">'+data.map(([k,v])=>'<p><em>'+k+'</em>'+v+'</p>').join('')+'</div><div class="tip">靠近物品，把准星移到它上面。按提示翻看、拍照或开门。<br>进度自动保存。佩戴耳机时，先把音量调低。</div><div class="simple">'+button('return','返回',true)+'</div>';
+ }else if(layer==='repelled'||layer==='caught'){
+    tag=exercise===7?'相廊　 /　 01':'前厅　 /　 02';
+    head=layer==='repelled'?'闪光驱退了她':'她抓住了你';
+    description=layer==='repelled'?'底片上只剩下两道手印。':'对准她，等她抬手时用闪光。';
+    block=nav([['again','再试一次'],[exercise===7?'foyer':'gallery',exercise===7?'转到前厅':'转到相廊'],['home','返回首页']]);
  }else if(layer==='pause'){
     tag='PAUSED';head='暂停';
     description=s[12]===13?'返程途中':lex.goal[s[12]]||'回光照相馆';
@@ -1543,6 +1555,7 @@ function menuContent(layer){
  }else if(layer==='end'){
     block='<div class="endphoto" style="background-image:url('+art.Prints+')"></div><div class="endtext">照片里的路，还是空的。</div><div class="pre">回光照相馆　·　完</div>'+nav([['ending','重看结局'],['home','返回首页']]);
  }
+ if(rehearsal)block=block.replace('已保存至当前章节','扑击试演 · 不影响正式存档').replace('进度自动保存。','试演不保存进度。');
  return '<div class="pane">'+(tag?'<div class="pre">'+tag+'</div>':'')+(head?'<h1>'+head+'</h1>':'')+(description?'<div class="reason">'+description+'</div>':'')+block+'</div>';
 }
 function openMenu(layer,selected=0){
@@ -1563,6 +1576,11 @@ function openMenu(layer,selected=0){
    actions.push(['new','开始游戏']);
    if(finished)actions.push(['ending','重看结局']);
    actions.push(['options','放映设置'],['help','操作说明']);
+   if(rehearsal){
+      $('.submark span').classList.add('practice');
+      $('.submark span').textContent='扑击试演　·　不写入存档';
+      actions=[['gallery','相廊扑击'],['foyer','前厅扑击'],['options','放映设置'],['story','完整游戏']];
+   }
    $('#titles').innerHTML=nav(actions).slice(5,-6);
  }
  if(dialog)$('#dialog').innerHTML=menuContent(layer);
@@ -1574,6 +1592,11 @@ function openMenu(layer,selected=0){
 }
 function checkpoint(force=false){
  if(!s||s[62]||overlay!=='game')return;
+ if(rehearsal){
+    if(s[85])openMenu('caught');
+    else if((s[61]&4096)&&s[31]<1.5)openMenu('repelled');
+    return;
+ }
  if(s[12]===14){
     finished=true;if(!replaying)progress=null;
     if(!savePref('done',true)||!savePref('save',progress))failedSave=true;
@@ -1592,6 +1615,18 @@ function begin(phase=0,seen=0,turns=0,replay=false){
  replaying=replay;showFilmControlsUntil=0;
  audioDevice.reset();audioDevice.enable();
  wasm.start(phase,seen,turns);applyOptions();
+ if(rehearsal){
+    // Walk the ordinary approach with regular inputs until the ambush starts.
+    // The same shipped Wasm runs here, including the real aim and cooldown.
+    for(let n=0;n<360&&!s[41];++n){
+       const foyer=phase===11;
+       const aim=foyer&&s[52]<519;
+       const y=foyer?(aim?-149:-180):0;
+       const turn=Math.max(-3,Math.min(3,y-s[55]));
+       const dir=(180-(s[55]+turn))*Math.PI/180;
+       wasm.tick(1/60,n<45?0:foyer?Math.cos(dir):1,n<45||!foyer?0:Math.sin(dir),turn,n===0?-3-s[56]:0,0,-1);
+    }
+ }
  clearInput();lastCheckpoint=-1;phaseLast=-1;
  openMenu('game');audioDevice.update(s,options);
  checkpoint(true);tryLock();lastTime=performance.now();
@@ -1602,6 +1637,11 @@ function setHome(){
 function command(id,dir=1){
  switch(id){
     case 'reload':location.reload();break;
+    case 'gallery':case 'foyer':case 'again':
+       if(!rehearsal)break;
+       if(id!=='again')exercise=id==='gallery'?7:11;
+       begin(exercise,7,exercise===7?1:2);break;
+    case 'story':{const url=new URL(location.href);url.searchParams.delete('rush');location.assign(url.href);break;}
     case 'new':if(progress)openMenu('confirm');else begin();break;
     case 'continue':if(progress)begin(...progress);break;
     case 'ending':begin(13,7,2,true);break;
@@ -1656,25 +1696,28 @@ function hud(){
      display($('.ctrl.lamp'),phase!==12);
   }
   let targets=$('#sight');display(targets,free);style(targets,'active',hot);
-  setContent('#prompt',hot?wrapText((touch?'':keycap(hot===20?'空格':'E'))+lex.hot[hot]):'');
+  setContent('#prompt',hot&&hot!==20?wrapText((touch?'':keycap(hot===20?'空格':'E'))+lex.hot[hot]):'');
   const subtitle=!id&&s[17]>0&&(!movie||s[46])?lex.msg[s[16]]:'';
   setContent('#sub',wrapText(subtitle));
   style($('#sub'),'alert',movie&&s[46]);
-  const guidance=free&&(options.guide||s[18]>0);
+  const guidance=free&&!s[41]&&(options.guide||s[18]>0);
   setContent('#brief',guidance?wrapText(lex.hint[phase]):'');
   let lesson='';
   if(free&&!s[41]){
      if(phase===0&&s[32]<16)lesson=touch?'左侧摇杆移动　·　右侧拖动环顾　·　靠近后点手掌':'W A S D　移动　　　鼠标　环顾　　　E　交互　　　H　提示　　　Esc　暂停';
      else if(phase===3&&s[34]<22)lesson=touch?'点灯筒开手电，点线索重读纸条':'F　手电　　　B　线索　　　H　提示';
-     else if(phase===7&&s[20]<2)lesson=touch?'用手电照着她。靠近时点闪电。':'F　手电照住她　·　空格　闪光';
+     else if(phase===7&&s[20]<2)lesson=touch?'她伸手时，朝她点闪电':'她伸手时，对准她按空格闪光';
      else if(!touch&&!document.pointerLockElement&&s[87]>2.4)lesson='点击画面控制视角，或按住拖动';
      else if(phase>0&&s[87]>28)lesson=touch?'点「提示」查看目标':'按 H 查看目标';
   }
   if(audioDevice.error&&free&&phase===0&&s[32]<8)lesson='未能启用声音，请检查浏览器的音频设置';
-  if(s[41]&&free)lesson=s[31]>0?'闪光灯回电中':touch?'对准她，点闪电':'对准她，按空格闪光';
+  if(s[41]&&free){
+     const direction=s[43]>=605?'等她靠近':Math.abs(s[96])<31?(s[56]<-28?'抬头':s[56]>25?'低头':'看向她'):s[96]<0?'向左看':'向右看';
+     lesson=s[31]>0?'闪光灯回电中':(s[42]?'':direction+'　·　')+(touch?'对准她，点闪电':'对准她，按空格闪光');
+  }
   setContent('#lesson',lesson?wrapText(lesson):'');
   const charging=free&&s[31]>.001;display($('#charge'),charging);
-  if(charging)$('#charge i').style.width=clamp(1-s[31]/2.81)*100+'%';
+  if(charging)$('#charge i').style.width=clamp(1-s[31]/s[95])*100+'%';
   if(id===6){
      $$('.ring').forEach((el,i)=>{style(el,'on',i===s[22]);setHTML(el.querySelector('.number'),''+s[23+i]);});
      let numbers=(s[19]&4?'7':'？')+'　'+(s[19]&1?'2':'？')+'　'+(s[19]&2?'9':'？');
@@ -1686,7 +1729,7 @@ function hud(){
      $('.framing .target b').style.inset=phase===8?'0 30.5%':'0 25%';
      setHTML($('.focusLabel'),s[17]>0&&(s[16]===28||s[16]===29)?lex.msg[s[16]]:ready?'焦点清晰，按下快门':'等指针进入中间亮带');
   }
-  setContent('#save',free&&!touch&&performance.now()<hintEnd&&phase>0?failedSave?'仅本页记录':'已保存':'');
+  setContent('#save',free&&!rehearsal&&!touch&&performance.now()<hintEnd&&phase>0?failedSave?'仅本页记录':'已保存':'');
 }
 
 'use strict';
@@ -1718,7 +1761,7 @@ function hotkey(code){
  if(overlay==='loading')return;
  if(overlay!=='game'){
     const control=navItems[focusAt]?.dataset.command;
-    if(cancel){if(overlay==='pause')command('resume');else if(overlay==='end')command('home');else if(overlay!=='title')command('return');}
+    if(cancel){if(overlay==='pause')command('resume');else if(['end','caught','repelled'].includes(overlay))command('home');else if(overlay!=='title')command('return');}
     else if(enter||code==='Space')command(control);
     else if(u||d)choose(focusAt+(u?-1:1));
     else if(l||r){
@@ -1908,7 +1951,10 @@ async function pack(path){
     }
     return bytes.subarray(0,k);
  }
- const request=await fetch(path);
+ // Version the tightly coupled runtime and mesh manifest on HTTPS hosts.
+ // An old Wasm bundle and a new hierarchy must never mix in the HTTP cache.
+ const versioned=location.protocol==='https:'&&['geometry.gz','graph.json','words.json','story.wasm'].includes(path);
+ const request=await fetch(path+(versioned?'?v=1.2':''));
  if(!request.ok)throw Error('无法读取 '+path+'。请打开单文件离线版或从网站进入。');
  return new Uint8Array(await request.arrayBuffer());
 }

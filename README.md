@@ -1,6 +1,6 @@
 # 回光照相馆 · AFTERIMAGE
 
-**[进入照相馆，在线试玩 ↗](https://never5and.github.io/afterimage-studio/)**　｜　第二次曝光 · v1.2
+**[进入照相馆，在线试玩 ↗](https://never5and.github.io/afterimage-studio/)**　｜　第二次曝光 · v1.2.1
 
 **[直接试演相廊和前厅的扑击 ↗](https://never5and.github.io/afterimage-studio/?rush=1)**
 

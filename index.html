@@ -1954,7 +1954,7 @@ async function pack(path){
  // Version the tightly coupled runtime and mesh manifest on HTTPS hosts.
  // An old Wasm bundle and a new hierarchy must never mix in the HTTP cache.
  const versioned=location.protocol==='https:'&&['geometry.gz','graph.json','words.json','story.wasm'].includes(path);
- const request=await fetch(path+(versioned?'?v=1.2':''));
+ const request=await fetch(path+(versioned?'?v=1.2.1':''));
  if(!request.ok)throw Error('无法读取 '+path+'。请打开单文件离线版或从网站进入。');
  return new Uint8Array(await request.arrayBuffer());
 }

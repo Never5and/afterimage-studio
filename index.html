@@ -34,9 +34,8 @@ svg{height:1em;width:1em;fill:none;stroke:currentColor;display:inline-block;vert
 #progress{font-size:.88em;letter-spacing:.18em;max-width:80%;color:#d3c6b6;text-align:center}
 #recover button{padding:.45em 2em;border:1px solid #af8c66}
 .title #over,.suspend #over,.persist #over{background:linear-gradient(90deg,#02060500 19%,#03050428 45%,#0d0b09bf 67%,#090b0af7 97%),linear-gradient(0deg,#0a0b0ae6,transparent 29%,transparent 84%,#03080944)}
-.wide.title #over{background:linear-gradient(90deg,#0708071a 28%,#09090710 47%,#0c0a08d9 68%,#080a09f0),linear-gradient(0deg,#090908ce,transparent 36%)}
-.wide.left.title #over{background:linear-gradient(90deg,#070908de 3%,#0d0b09d4 30%,#0d0c0a12 55%,transparent)}
-.wide.middle.title #over{background:linear-gradient(90deg,#07080718 0%,#0d0b09c9 43%,#0d0b09b1 57%,#0c0c081a)}
+.wide.title #over{background:linear-gradient(90deg,#080908ed 0%,#100e0ad4 29%,#0d0c0a1f 55%,#07080710),linear-gradient(0deg,#090908ad,transparent 33%)}
+.wide.pad-right.title #over{background:linear-gradient(90deg,#07080710,#0d0c0a1f 45%,#100e0ad4 71%,#080908ed),linear-gradient(0deg,#090908ad,transparent 33%)}
 #home{position:absolute;inset:0;animation:appear .8s ease both}
 .mast{position:absolute;top:14%;right:5%;width:calc(68 * var(--u));height:74%;display:flex;align-items:center;flex-direction:column}
 .wide .mast{right:auto;left:50%;transform:translateX(-50%)}
@@ -103,17 +102,17 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.8e
 #save{position:absolute;right:5%;top:6%;font:1em var(--song);color:#dbbd94}
 .ctrl{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;width:calc(10 * var(--u));height:calc(10 * var(--u));min-width:38px;min-height:38px;border:1px solid #fff2ce47;background:#10120fa6;color:#ebdfc5ea;line-height:1.22;letter-spacing:.03em}
 .ctrl b{font-size:calc(3.46 * var(--u));height:1.15em}.ctrl em{font-style:normal;font-size:max(10px,calc(1.84 * var(--u)))}
-.ctrl.use{height:calc(14 * var(--u));width:calc(14 * var(--u));bottom:10%;right:5%;background:#0d0c0ab0}
+.ctrl.use{height:calc(14 * var(--u));width:calc(14 * var(--u));bottom:10%;right:calc(5% + var(--r-gap));background:#0d0c0ab0}
 .ctrl.use b{font-size:calc(4.75 * var(--u))}
 .ctrl.active{border-color:#ffe2a3;background:#513425df;color:#ffebbd}
-.ctrl.lamp{bottom:11.6%;right:16%}
-.ctrl.flash{bottom:27%;right:6%}
-.ctrl.zoom{bottom:25%;right:15.8%;width:calc(7.72 * var(--u));height:calc(7.72 * var(--u))}
+.ctrl.lamp{bottom:11.6%;right:calc(16% + var(--r-gap))}
+.ctrl.flash{bottom:27%;right:calc(6% + var(--r-gap))}
+.ctrl.zoom{bottom:25%;right:calc(15.8% + var(--r-gap));width:calc(7.72 * var(--u));height:calc(7.72 * var(--u))}
 .ctrl.hint,.ctrl.book,.ctrl.pause{height:calc(7.9 * var(--u));width:calc(7.9 * var(--u));top:4%;font-size:.88em}
-.ctrl.hint{left:3.3%}.ctrl.book{left:10.1%}.ctrl.pause{right:3.5%;font-size:calc(3.13 * var(--u))}
+.ctrl.hint{left:calc(3.3% + var(--l-gap))}.ctrl.book{left:calc(10.1% + var(--l-gap))}.ctrl.pause{right:calc(3.5% + var(--r-gap));font-size:calc(3.13 * var(--u))}
 .ctrl.pushed,.ctrl:active{background:#c0a4845c}
 .ctrl.flash.recharging{opacity:.48}
-#stick{position:absolute;bottom:9%;left:7.1%;height:calc(25 * var(--u));aspect-ratio:1;border-radius:50%;background:#201e182e;border:1px solid #f9e6bc59;opacity:.81}
+#stick{position:absolute;bottom:9%;left:calc(7.1% + var(--l-gap));height:calc(25 * var(--u));aspect-ratio:1;border-radius:50%;background:#201e182e;border:1px solid #f9e6bc59;opacity:.81}
 #stick i{position:absolute;left:31%;top:31%;width:38%;height:38%;border-radius:50%;background:#dfceb35c;box-shadow:0 0 1em #19110945;border:1px solid #f7ebc88a}
 #stick.down{opacity:1;border-color:#fff8db96}
 #play.tactile #sub{top:79%;max-width:54%;font-size:calc(2.65 * var(--u))}
@@ -155,6 +154,24 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.8e
 .framing .focusLabel{position:absolute;bottom:13%;width:100%;text-align:center;font-size:1.03em}
 #reading .under.shot{bottom:3.6%}
 #rotate{display:none}
+/* Cards, buttons and movement live on the selected panel. The reticle
+   and camera frame continue to use the actual scene projection. */
+#pad{position:absolute;inset:0;--l-gap:0%;--r-gap:0%}
+#home,#dialog,#reading,#pad{left:var(--pad-offset,0px);right:auto;width:100%}
+#reading .framing{left:calc(50% - var(--pad-offset,0px))}
+#homeTools{position:absolute;right:4%;top:3.6%;display:flex;gap:calc(1.4 * var(--u));align-items:center;z-index:1}
+.utility{display:inline-flex;align-items:center;justify-content:center;gap:.61em;min-height:max(34px,calc(6 * var(--u)));padding:.48em 1em;font:500 max(12px,calc(2.17 * var(--u)))/1.32 var(--hei);letter-spacing:.09em;color:#f1e1c0;border:1px solid #d5b07e77;border-radius:.28em;background:linear-gradient(120deg,#271f16dc,#100f0dda);box-shadow:inset 0 0 .65em #d59b4613,0 .15em 1em #0003}
+.utility svg{font-size:1.22em;color:#dbb880;flex:none}
+.utility:hover,.utility.on,.utility:active{background:#573a23ed;border-color:#ebca93;color:#fff2d4}
+.pad-right .moveKeys svg{transform:scaleX(-1)}
+#screenNote{position:absolute;right:4%;top:12%;color:#ffe7c4;background:#20150ef2;padding:.55em 1em;text-align:center;font-size:max(12px,1em);z-index:2}
+.pane .moveKeys{margin-top:1.1em}
+#touch .moveKeys{position:absolute;top:4%;right:calc(11% + var(--r-gap));height:calc(7.9 * var(--u));font-size:max(11px,calc(2.02 * var(--u)));background:#10120fbf;color:#f3e5cc;border-color:#fff2ce57;border-radius:2.5em}
+.wide.middle:not(.pad-right) #pad{--r-gap:16%}
+.wide.middle.pad-right #pad{--l-gap:16%}
+.wide.middle #play.tactile #brief{max-width:34%}
+.wide.middle #play.tactile #sub{top:80%;max-width:39%;text-wrap:balance}
+@media (max-height:510px){#homeTools{top:2.4%}.utility{min-height:calc(8.8 * var(--u))}}
 @media (orientation:portrait){#rotate{display:flex;position:fixed;inset:0;background:#0e100e;align-items:center;justify-content:center;color:#dbceaf;letter-spacing:.2em;font:20px var(--song);z-index:6}}
 @media (max-height:510px){#reading .under{bottom:3%}.safety{bottom:4%}nav button{min-height:calc(8.6 * var(--u))}.simple button,#reading button,.insetButton,.pane nav button{min-height:calc(8.1 * var(--u))}.ctrl{min-height:calc(9.2 * var(--u));min-width:calc(9.2 * var(--u))}}
 </style>
@@ -178,7 +195,9 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.8e
     <div id="lesson" hidden></div>
     <div id="charge" hidden><i></i></div>
     <div id="guidebox" hidden></div>
-    <div id="touch" hidden>
+    <div id="pad">
+     <div id="touch" hidden>
+       <button class="utility moveKeys" data-command="move-controls" hidden></button>
        <div id="stick"><i></i></div>
        <button data-game="1" class="use ctrl"><b></b><em>交互</em></button>
        <button data-game="4" class="flash ctrl"><b></b><em>闪光</em></button>
@@ -186,12 +205,18 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:1.8e
        <button data-hold="2048" class="zoom ctrl"><b></b></button>
        <button data-game="256" class="hint ctrl">提示</button>
        <button data-game="512" class="book ctrl">线索</button>
+     </div>
+     <button class="pause ctrl" data-command="pause" aria-label="暂停" hidden></button>
     </div>
-    <button class="pause ctrl" data-command="pause" aria-label="暂停" hidden></button>
     <section id="reading" hidden></section>
     <div id="save" hidden></div>
  </div>
  <section id="home" hidden>
+   <div id="homeTools">
+     <button class="utility moveKeys" data-command="move-controls" hidden></button>
+     <button class="utility" data-command="fullscreen">进入全屏</button>
+   </div>
+   <div id="screenNote" role="status" hidden></div>
    <div class="mast">
      <div class="wordmark"><img alt="回光照相馆" id="ink" draggable="false"></div>
      <div class="submark"><i></i><span>AFTERIMAGE</span><i></i></div>
@@ -1423,6 +1448,9 @@ class SoundStage{
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const labels={
+   expand:'<path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5" stroke-width="1.9"/>',
+   shrink:'<path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3" stroke-width="1.9"/>',
+   move:'<path d="M3 4h5v16H3zM13 4h8v4m0 8v4h-8M11 12h10m-4-4 4 4-4 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>',
    ear:'<path d="M3 14v-2a9 9 0 1 1 18 0v2"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/>',
    use:'<path d="M6.5 12V6a1.5 1.5 0 0 1 3 0v5-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 4-2 7-6 7H11c-2 0-4-2-5-4l-3-5c-1-2 1-3 2-2l1.5 2"/>',
    flash:'<path d="m14 2-11 12h8l-1 8 11-13h-8z"/>',
@@ -1438,7 +1466,7 @@ function setHTML(el,h){if(el._prev!==h){el.innerHTML=h;el._prev=h;}}
 function setContent(id,str){const el=$(id);el.hidden=!str;if(str)setHTML(el,str)}
 function display(el,vis){if(el.hidden===!!vis)el.hidden=!vis;}
 function style(el,flag,yes){el.classList.toggle(flag,!!yes)}
-const defaultOptions={seat:0,quality:0,boost:2,volume:70,sense:2,guide:false,soft:false,motion:false,quiet:false,tactile:0,torch:1,cone:1};
+const defaultOptions={seat:0,rightPad:false,quality:0,boost:2,volume:70,sense:2,guide:false,soft:false,motion:false,quiet:false,tactile:0,torch:1,cone:1};
 const prefsLabels=[
  ['seat','连屏视点',['自动','右屏','左屏','居中']],
  ['quality','画质',['自适应','流畅','均衡','精细']],
@@ -1461,6 +1489,7 @@ function savePref(key,value){
  try{localStorage.setItem('afterimage.26.'+key,JSON.stringify(value));return true;}catch{return false;}
 }
 const options=Object.assign({},defaultOptions,readPref('options',{}));
+options.rightPad=options.rightPad===true;
 for(const [key,label,list]of prefsLabels){
   const v=options[key];
   const valid=list?Number.isInteger(v)&&v>=0&&v<list.length:key==='volume'?Number.isInteger(v)&&v>=0&&v<=100&&v%10===0:typeof v==='boolean';
@@ -1471,19 +1500,24 @@ let finished=!!readPref('done',false);
 if(!Array.isArray(progress)||progress.length!==3||!progress.every(Number.isInteger)||progress[0]<0||progress[0]>13)progress=null;
 let catalog,lex,art={},graph,world,stage,posePool,audioDevice,wasm,s;
 let overlay='loading',previousLayer='title',fingerDevice=navigator.maxTouchPoints>0;
-let responsive={wide:false,touch:false,seat:0,u:0,left:0,width:0,cx:.5,cam:.5};
+let responsive={wide:false,touch:false,seat:0,u:0,left:0,padLeft:0,width:0,cx:.5,cam:.5};
 let focusAt=0,navItems=[],hintEnd=0,focusCode=-1,lastCheckpoint=-1,failedSave=false,phaseLast=-1,freeze=false,replaying=false;
 let quality=1,ratio=1,usable=1780000,retune=0,pixelWidth=0,pixelHeight=0,scaleQuality=-1;
 function screenFit(){
   const win=innerWidth,h=innerHeight,aspect=win/h;
   const wide=aspect>=2.78,touch=options.tactile===1||(!options.tactile&&fingerDevice);
-  const seat=wide?(options.seat===2?-1:options.seat===3?0:1):0;
+  const seat=wide?(options.seat===1?1:options.seat===2?-1:0):0;
+  const padLeft=wide&&options.rightPad?win*.5:0;
   const width=wide?win*.5:win,left=wide?win*(seat>0?.5:seat<0?0:.25):0;
   const cx=(left+width*.5)/win,u=Math.min(h,width/1.435)*.01;
   const root=document.documentElement.style;
   root.setProperty('--c',cx*100+'%');root.setProperty('--l',left+'px');root.setProperty('--w',width+'px');root.setProperty('--u',u+'px');
+  root.setProperty('--pad-offset',(padLeft-left)+'px');
   const cam=cx;
-  responsive={wide,touch,seat,u,left,width,cx,cam};
+  responsive={wide,touch,seat,u,left,padLeft,width,cx,cam};
+  style(document.body,'pad-right',wide&&options.rightPad);
+  refreshDisplayButtons();
+  if(overlay==='title'||overlay==='pause')bindNavigation(overlay,focusAt);
   style(document.body,'wide',wide);style(document.body,'left',seat<0);style(document.body,'middle',seat===0);
   style($('#play'),'tactile',touch);
   const context=$('.safety');
@@ -1507,6 +1541,61 @@ function setDimensions(){
 function applyOptions(){
  if(wasm)wasm.configure(options.guide,options.soft,options.motion,options.quiet);
  screenFit();savePref('options',options);
+}
+// Screen placement is independent of the optical axis.
+function fullScreenActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function refreshDisplayButtons(){
+ for(const key of $$('[data-command="move-controls"]')){
+    display(key,responsive.wide);
+    setHTML(key,icon('move')+'<span>'+(options.rightPad?'按键移至左屏':'按键移至右屏')+'</span>');
+ }
+ const full=fullScreenActive();
+ for(const key of $$('[data-command="fullscreen"]')){
+    const glyph=key.classList.contains('utility')?icon(full?'shrink':'expand'):'';
+    setHTML(key,glyph+(full?'退出全屏':'进入全屏'));
+ }
+}
+function switchControls(){
+ if(!responsive.wide)return;
+ clearInput();
+ options.rightPad=!options.rightPad;
+ screenFit();
+ savePref('options',options);
+ if(overlay==='game')hud();
+}
+let noticeTimer=0;
+function screenNotice(text){
+ clearTimeout(noticeTimer);
+ const note=$('#screenNote');
+ note.textContent=text;note.hidden=!text;
+ if(text)noticeTimer=setTimeout(()=>{note.hidden=true;},4600);
+}
+function fullscreenChanged(){
+ screenNotice('');screenFit();
+ if(overlay==='options')openMenu('options',focusAt);
+}
+async function toggleFullscreen(){
+ const html=document.documentElement;
+ try{
+    if(fullScreenActive()){
+       if(document.exitFullscreen)await document.exitFullscreen();
+       else await document.webkitExitFullscreen();
+    }else if(html.requestFullscreen)await html.requestFullscreen({navigationUI:'hide'});
+    else if(html.webkitRequestFullscreen)await html.webkitRequestFullscreen();
+    else throw Error('Unsupported');
+    refreshDisplayButtons();
+ }catch{
+    const tip='浏览器未允许全屏，可继续在窗口内游玩。';
+    if(overlay==='title')screenNotice(tip);
+    else if(overlay==='options'&&$('.pane .tip'))$('.pane .tip').textContent=tip;
+ }
+}
+function bindNavigation(layer,selected){
+ // Keep the usual first choice for Enter and the gamepad.
+ navItems=layer==='title'?[...$$('#titles button'),...$$('#homeTools button:not([hidden])')]:
+    layer==='game'||layer==='loading'?[]:$$('#dialog button:not([hidden])');
+ navItems.forEach((b,i)=>b.onpointerenter=ev=>{if(ev.pointerType==='mouse')choose(i);});
+ choose(selected<navItems.length?selected:0);
 }
 function editOpt(id,dir=1){
  const entry=prefsLabels.find(([k])=>k===id);
@@ -1533,7 +1622,7 @@ function menuContent(layer){
     block='<div class="config">'+prefsLabels.map(([k,label,arr])=>{
         let v=options[k],name=k==='volume'?v+' %':arr?arr[v]:v?'开':'关';
         return '<button data-command="opt-'+k+'"><span>'+label+'</span><b>'+name+'</b></button>';
-    }).join('')+'</div><p class="tip">轻触或用左右键切换。手电靠近物体时会自动收光。<br>连屏视点仅在超宽画面生效，自动模式将操作区放在右屏。</p><div class="simple">'+button('fullscreen',document.fullscreenElement?'退出全屏':'进入全屏')+button('return','返回',true)+'</div>';
+    }).join('')+'</div><p class="tip">轻触或用左右键切换。手电靠近物体时会自动收光。<br>连屏视点选「自动」时画面居中。移动按键不改变视点。</p><div class="simple">'+button('fullscreen',fullScreenActive()?'退出全屏':'进入全屏')+button('return','返回',true)+'</div>';
  }else if(layer==='help'){
     tag='CONTACT SHEET';head='操作说明';
     let data=responsive.touch?[['左侧摇杆','行走'],['右侧拖动','环顾'],['摇杆推到底','快走'],['长按放大镜','细看'],['手掌','交互'],['闪电','闪光'],['灯筒','手电'],['提示','当前目标'],['线索','重读纸条'],['暂停','存档与设置']]:
@@ -1547,7 +1636,7 @@ function menuContent(layer){
  }else if(layer==='pause'){
     tag='PAUSED';head='暂停';
     description=s[12]===13?'返程途中':lex.goal[s[12]]||'回光照相馆';
-    block=nav([['resume','继续游戏'],['options','放映设置'],['help','操作说明'],['home','返回首页']])+'<div class="tip">'+(failedSave?'当前浏览器只会在此页保留进度':'已保存至当前章节')+'</div>';
+    block=nav([['resume','继续游戏'],['options','放映设置'],['help','操作说明'],['home','返回首页']])+'<button class="utility moveKeys" data-command="move-controls" hidden></button><div class="tip">'+(failedSave?'当前浏览器只会在此页保留进度':'已保存至当前章节')+'</div>';
  }else if(layer==='confirm'){
     tag='NEW NEGATIVE';head='重新开始';
     description='开始新的一卷将覆盖已有章节进度。';
@@ -1584,9 +1673,9 @@ function openMenu(layer,selected=0){
    $('#titles').innerHTML=nav(actions).slice(5,-6);
  }
  if(dialog)$('#dialog').innerHTML=menuContent(layer);
- navItems=title?$$('#titles button'):dialog?$$('#dialog button'):[];
- navItems.forEach((b,i)=>b.onpointerenter=ev=>{if(ev.pointerType==='mouse')choose(i);});
- choose(selected);focusCode=-1;
+ if(title||layer==='pause')refreshDisplayButtons();
+ bindNavigation(layer,selected);focusCode=-1;
+ if(!title)screenNotice('');
  if(layer==='game')hud();
  if(layer!=='game')for(const k of ['notes','dial'])style(document.body,k,false);
 }
@@ -1651,16 +1740,8 @@ function command(id,dir=1){
     case 'pause':if(overlay==='game')openMenu('pause');break;
     case 'home':setHome();break;
     case 'resume':audioDevice.enable();openMenu('game');tryLock();lastTime=performance.now();break;
-    case 'fullscreen':{
-      const unavailable=()=>{
-         if(overlay==='options'&&$('.pane .tip'))$('.pane .tip').textContent='浏览器未允许全屏，可直接在窗口内游玩。';
-      };
-      try{
-         const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'});
-         p?.then(()=>{if(overlay==='options')openMenu('options',focusAt);}).catch(unavailable);
-      }catch{unavailable();}
-      break;
-    }
+    case 'move-controls':switchControls();break;
+    case 'fullscreen':toggleFullscreen();break;
     default:if(id&&id.startsWith('opt-'))editOpt(id.slice(4),dir);
  }
 }
@@ -1832,7 +1913,7 @@ function touchBegin(e){
       tryLock();
    }else return;
  }else{
-   const px=(x-responsive.left)/responsive.width;
+   const px=(x-responsive.padLeft)/responsive.width;
    if(px<.42&&px>=0&&y>innerHeight*.43&&!Array.from(pointers.values()).some(p=>p.mode==='walk')){
       ptr.mode='walk';const rect=$('#stick').getBoundingClientRect();let sx=rect.x+rect.width/2,sy=rect.y+rect.height/2;
       if(Math.hypot(x-sx,y-sy)>rect.height*.65){sx=x;sy=y;}
@@ -1906,8 +1987,22 @@ function connectControls(){
  document.addEventListener('pointerdown',touchBegin,{passive:false});
  document.addEventListener('pointermove',touchMove,{passive:false});
  for(let name of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,touchEnd);
+ // After a drag or while a second finger holds the stick, a WebView may omit
+ // the synthetic click. Consume the actual release once, only on this button.
+ document.addEventListener('touchend',e=>{
+    const b=e.target.closest?.('button[data-command="move-controls"]');
+    if(!b)return;
+    if(e.cancelable)e.preventDefault();
+    for(const t of e.changedTouches){
+       if(b.contains(document.elementFromPoint(t.clientX,t.clientY))){
+          command('move-controls');break;
+       }
+    }
+ },{passive:false});
  document.addEventListener('click',e=>{
     let b=e.target.closest('button');
+    // Ignore a compatibility click sent to the old half after switching.
+    if(b?.dataset.command==='move-controls'&&e.detail&&!b.contains(document.elementFromPoint(e.clientX,e.clientY)))return;
     if(b&&b.dataset.command)command(b.dataset.command);
  });
  document.addEventListener('contextmenu',e=>{e.preventDefault();let b=e.target.closest('button');if(b&&b.dataset.command?.startsWith('opt-'))command(b.dataset.command,-1);});
@@ -1930,6 +2025,7 @@ function connectControls(){
  const pauseHidden=()=>{clearInput();if(overlay==='game')command('pause')};
  window.addEventListener('blur',pauseHidden);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseHidden();});
+ for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(name,fullscreenChanged);
  window.addEventListener('resize',()=>{
     screenFit();clearInput();if(innerHeight>innerWidth)pauseHidden();
  });
@@ -1954,7 +2050,7 @@ async function pack(path){
  // Version the tightly coupled runtime and mesh manifest on HTTPS hosts.
  // An old Wasm bundle and a new hierarchy must never mix in the HTTP cache.
  const versioned=location.protocol==='https:'&&['geometry.gz','graph.json','words.json','story.wasm'].includes(path);
- const request=await fetch(path+(versioned?'?v=1.2.1':''));
+ const request=await fetch(path+(versioned?'?v=1.3':''));
  if(!request.ok)throw Error('无法读取 '+path+'。请打开单文件离线版或从网站进入。');
  return new Uint8Array(await request.arrayBuffer());
 }

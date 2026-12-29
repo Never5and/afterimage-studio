@@ -1,6 +1,6 @@
 # 回光照相馆 · AFTERIMAGE
 
-**[进入照相馆，在线试玩 ↗](https://never5and.github.io/afterimage-studio/)**　｜　第二次曝光 · v1.2.1
+**[进入照相馆，在线试玩 ↗](https://never5and.github.io/afterimage-studio/)**　｜　第二次曝光 · v1.3
 
 **[直接试演相廊和前厅的扑击 ↗](https://never5and.github.io/afterimage-studio/?rush=1)**
 
@@ -23,7 +23,7 @@
 | 提示与线索 | H、B | 点提示或线索 |
 | 暂停 | Esc 或 P | 点暂停 |
 
-超宽连屏默认把操作区放在右屏。可以在「放映设置」中切换连屏视点、手电亮度和光束范围。
+主菜单可直接进入或退出全屏。超宽连屏的「自动」视点居中，按键默认在左屏。点「按键移至右屏」即可换边，准星和视点保持不变。可以在「放映设置」中切换连屏视点、手电亮度和光束范围。
 
 ## 运行
 
